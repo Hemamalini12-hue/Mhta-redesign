@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<!-- Google Fonts - Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<title>Slider test</title>
+<style>
+  /* Navbar */
+  /* Navbar container */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #fff;
+  padding: 25px 40px;
+  font-family: "Manrope", sans-serif;
+}
+
+.logo {
+  margin-right: auto; /* pushes nav-links to right */
+}
+
+.logo img {
+  height: 75px; /* adjust as needed */
+  width: auto;
+  display: block;
+}
+
+/* Navigation links */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;    /* remove underline */
+  color: #000;              /* default color */
+  font-size: 18px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+/* Active + hover effect */
+.nav-links a.active,
+.nav-links a:hover {
+  color: rgb(222, 31, 38);
+}
+
+  /* ---------- STYLE ---------- */
+ /* Hero Section */
+/* reset so padding doesn't add to width */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* HERO container */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000; /* fallback */
+}
+
+/* Slides container */
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 1s ease-in-out; /* smooth */
+  will-change: transform;
+}
+
+/* Each slide exactly one viewport width */
+.slide {
+  flex: 0 0 100vw;             /* exact width */
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  padding-left: 6%;
+}
+
+/* Slide-specific backgrounds */
+.slide1 { background-image: url("./hero2.jpeg"); }
+.slide2 { background-image: url("./hero1.jpg"); }
+.slide3 { background-image: url("./hero3-1.png"); }
+
+/* Content area */
+.content {
+  max-width: 680px;
+  color: #fff;
+}
+.content h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 .6rem;
+  opacity: 0;
+  color: rgb(222, 31, 38);
+}
+.content p {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0;
+}
+.readmore-btn {
+  margin-top: 1.5rem;
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: rgb(222, 31, 38);
+  color: #fff;
+  border: 2px solid rgb(222, 31, 38);
+  border-radius: 4px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  opacity: 0; /* start hidden, animate in */
+}
+
+.readmore-btn:hover {
+  background-color: transparent;
+  color: #000;
+}
+
+/* Animate from bottom */
+.animate-btn {
+  animation: fadeUp 1.2s ease-out forwards 0.5s;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* Slide3 text always visible */
+.slide3 .content h2,
+.slide3 .content p {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Animations */
+.animate-h-pop-left { animation: popFromLeft 1.9s ease forwards; }
+.animate-h-zoom     { animation: zoomIn 1.9s ease forwards; }
+.animate-p-zoom     { animation: zoomIn 2s ease forwards 0.2s; }
+.animate-p-pop-bottom { animation: popFromBottom 1.5s ease forwards 0.2s; }
+
+@keyframes popFromLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes zoomIn {
+  from { transform: scale(0.75); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes popFromBottom {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Indicators */
+.indicators {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dot.active { background: #fff; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .content h2 { font-size: 1.6rem; }
+  .content p { font-size: .95rem; }
+  .slide { padding-left: 4%; }
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: center;
+  padding: 80px 40px;
+  gap: 40px;
+  text-align: center;
+}
+
+/* Text style */
+.about-text h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000;
+  padding-left: 0px;
+  text-align: left;
+}
+
+.about-text p {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Image style */
+.about-image img {
+  /* max-width: 600px; */
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Animation (hidden by default) */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 1s ease-out;
+}
+
+.animate-on-scroll.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section background */
+.lifts-section {
+  background-color: #f7f7f7;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+/* Heading */
+.lifts-section h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 1s ease-out;
+}
+
+/* Images container */
+.lifts-gallery {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lifts-gallery img {
+  width: 350px;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease-out;
+}
+
+/* Animate in */
+.lifts-section h2.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lifts-gallery img.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Section styling */
+.products-section {
+  background: #fff;
+  padding: 60px 40px;
+  /* text-align: center; centers only direct child blocks like h2 */
+}
+
+.products-section h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000;
+  text-align: center; /* ✅ heading centered */
+}
+
+.products-section p {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #555;
+  max-width: 800px;         /* keeps text readable */
+  margin: 0 auto 1rem auto;
+  text-align: left;      /* ✅ aligns both left & right edges */
+  margin-bottom: 15px;
+}
+
+
+/* Heading + Paragraphs animation */
+.products-section h2,
+.products-section p {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 1s ease-out;
+}
+
+
+/* Images */
+.products-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 80px;
+}
+
+.products-gallery img {
+  width: 250px;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(60px) scale(0.9);
+  transition: all 1s ease-out;
+}
+
+/* Animate classes */
+.products-section h2.animate,
+.products-section p.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.products-gallery img.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.contact-section {
+  background: #f2f2f2; /* light gray background */
+  padding: 60px 0;
+}
+
+.contact-container {
+  display: flex;
+  max-width: 1200px;
+  margin: auto;
+  background: #f2f2f2;
+}
+
+.contact-info {
+  flex: 1;
+  padding: 40px;
+  background: #f2f2f2;
+}
+
+.contact-info h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000;
+  
+  text-transform: uppercase;
+  /* color: #777; */
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.contact-info h2 {
+  font-family: "Titillium Web", sans-serif;
+  font-size: 48PX;
+  line-height: 48PX;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #000;
+  font-family: "Manrope", sans-serif;
+}
+
+.contact-info .info-block {
+  margin-bottom: 20px;
+}
+
+.contact-info h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.contact-info p {
+  font-size: 18PX;
+  line-height: 25px;
+  font-family: "Manrope", sans-serif;
+  color: #000;
+  font-weight: 500;
+}
+
+/* Right side form */
+.contact-form {
+  flex: 0 0 40%;   /* form will take 40% of the row */
+  padding: 40px;
+  background: rgb(222, 31, 38);
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  padding: 10px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-form button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+
+
+</style>
+</head>
+<body>
+<nav class="navbar nav-links">
+  <div class="logo">
+    <a href="index.html">
+      <img src="./Logo.webp" alt="Company Logo">
+    </a>
+  </div>
+  <a href="index.html" class="active">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="products.html">Products</a>
+  <a href="testing.html">Testing and Inspection</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+
+<section class="hero">
+  <div class="slides">
+    <div class="slide slide1">
+      <div class="content">
+        <h2>Your trusted material handling equipment manufacturer</h2>
+        <p>Our establishment started operations in 1972 with the goal to provide solutions to customers in the Lifting &amp; Material handling product range. Operating out of 2 retail locations and 1 central
+             warehouse we are aligned to cater to customer requirements with the best pricing within an economy</p>
+             <br>
+            <a href="#" class="readmore-btn animate-btn">Read More</a>
+
+      </div>
+    </div>
+
+    <div class="slide slide2">
+      <div class="content">
+        <h2>The best hard tool agencies</h2>
+        <p style="color: #000;">Our product range is shortly described as under within an economy.Offering the range of lifiting hoists</p>
+      </div>
+    </div>
+
+    <div class="slide slide3">
+      <div class="content">
+        <!-- <h2>Slide 3 Heading</h2>
+        <p>Slide 3 paragraph — static, always visible.</p> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="indicators">
+    <span class="dot active" data-index="0"></span>
+    <span class="dot" data-index="1"></span>
+    <span class="dot" data-index="2"></span>
+  </div>
+</section>
+
+<!-- Next Section -->
+<section class="about">
+  <div class="about-text animate-on-scroll">
+    <h2>Distributor for</h2>
+    <!-- <p>
+      We specialize in providing high-quality material handling equipment 
+      with decades of trusted service and innovation.
+    </p> -->
+  </div>
+
+  <div class="about-image ">
+    <img src="./client-logo.jpg" alt="About Image">
+  </div>
+</section>
+
+<section class="lifts-section">
+  <h2>Some of our Lifts</h2>
+  <div class="lifts-gallery">
+    <img src="./product1.webp" alt="Lift 1">
+    <img src="./product2.jpeg" alt="Lift 2">
+    <img src="./product3.webp" alt="Lift 3">
+  </div>
+</section>
+<section class="products-section">
+  <h2>Top selling Products</h2>
+  <p>
+    MHTA is a leading provider of industrial lifting and rigging supplies, offering a wide range 
+    of high-quality products from renowned manufacturers worldwide.
+  </p>
+  <p>
+    We carefully select our products to ensure they meet the highest standards of quality and reliability. 
+    Trust Safe Lifters Pvt. Ltd. for all your lifting and rigging needs. 
+  </p>
+
+  <div class="products-gallery">
+    <img src="./CHAIN-BLOCKS-AND-HOISTS-1-1.webp" alt="Product 1">
+        <img src="./CHAIN-BLOCKS-AND-HOISTS-1-11.webp" alt="Product 2">
+    <img src="./CHAIN-BLOCKS-AND-HOISTS-1-2.webp" alt="Product 3">
+    <img src="./CHAIN-BLOCKS-AND-HOISTS-1-3.webp" alt="Product 4">
+    <img src="./CHAIN-BLOCKS-AND-HOISTS-1-21.webp" alt="product4">
+    <img src="./CHAIN-BLOCKS-AND-HOISTS-1-5.webp" alt="product4">
+     <img src="./CHAIN-BLOCKS-AND-HOISTS-1-17.webp" alt="product4"> 
+     <img src="./CHAIN-BLOCKS-AND-HOISTS-1-13.webp" alt="product4">
+     
+
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-container">
+    <!-- Left side -->
+    <div class="contact-info">
+      <h4>CONTACT US</h4>
+      <h2>Get in touch with us<br>about anything.</h2>
+
+      <div class="info-block">
+        <h4>Email Address</h4>
+        <p>info@mhta.co.in</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Phone Number</h4>
+        <p>+(+91)9840757732<br>
++(+91)9840026130<br>
+2522 5258/2522 6130</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Head Office</h4>
+        <p>No.199, Thambu Chetty Street, Parrys, Chennai-600001.(Near Kalikambal Temple)</p>
+      </div>
+    </div>
+
+    <!-- Right side -->
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Mobile No" required>
+        <textarea placeholder="Message" rows="4" required></textarea>
+        <button type="submit">SEND</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<script>
+/* ---------- SCRIPT ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dot");
+  const container = document.querySelector(".slides");
+  let current = 0;
+  let timer = setInterval(nextSlide, 5000);
+
+  function resetAnimations(slide) {
+    const h = slide.querySelector("h2");
+    const p = slide.querySelector("p");
+    if (!h || !p) return;
+    h.className = "";
+    p.className = "";
+    h.style.opacity = 0;
+    p.style.opacity = 0;
+  }
+
+  function applyAnimations(slide) {
+    const h = slide.querySelector("h2");
+    const p = slide.querySelector("p");
+    if (!h || !p) return;
+
+    if (slide.classList.contains("slide1")) {
+      h.classList.add("animate-h-pop-left");
+      p.classList.add("animate-p-zoom");
+    } else if (slide.classList.contains("slide2")) {
+      h.classList.add("animate-h-zoom");
+      p.classList.add("animate-p-pop-bottom");
+    } else if (slide.classList.contains("slide3")) {
+      h.style.opacity = 1;
+      p.style.opacity = 1;
+    }
+  }
+
+  function showSlide(index) {
+    index = (index + slides.length) % slides.length;
+
+    // ✅ translate using viewport width instead of %
+    container.style.transform = `translateX(-${index * 100}vw)`;
+
+    dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    slides.forEach(resetAnimations);
+    setTimeout(() => applyAnimations(slides[index]), 50);
+
+    current = index;
+  }
+
+  function nextSlide() {
+    showSlide(current + 1);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      clearInterval(timer);
+      showSlide(i);
+      timer = setInterval(nextSlide, 5000);
+    });
+  });
+
+  showSlide(0);
+});
+// Trigger animations when in view
+document.addEventListener("DOMContentLoaded", () => {
+  const observers = document.querySelectorAll(".animate-on-scroll");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target); // animate once
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observers.forEach(el => observer.observe(el));
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate");
+        observer.unobserve(entry.target); // run once
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll(".lifts-section h2, .lifts-gallery img").forEach(el => {
+    observer.observe(el);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll(
+    ".products-section h2, .products-section p, .products-gallery img"
+  ).forEach(el => observer.observe(el));
+});
+
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    /* Navbar */
+/* Navbar container */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: #fff;
+    padding: 25px 40px;
+    font-family: "Manrope", sans-serif;
+}
+
+.logo {
+    margin-right: auto;
+    /* pushes nav-links to right */
+}
+
+.logo img {
+    height: 75px;
+    /* adjust as needed */
+    width: auto;
+    display: block;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    /* remove underline */
+    color: #000;
+    /* default color */
+    font-size: 18px;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+/* Active + hover effect */
+.nav-links a.active,
+.nav-links a:hover {
+    color: rgb(222, 31, 38);
+}
+
+/* counter */
+
+.counter-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #D7D7D7;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.counter-box {
+  flex: 1;
+}
+
+.counter {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgb(222, 31, 38); /* Red color */
+  margin-bottom: 10px;
+}
+
+/* Footer section */
+.contact-section {
+  background: #f2f2f2; /* light gray background */
+  padding: 60px 0;
+}
+
+.contact-container {
+  display: flex;
+  max-width: 1200px;
+  margin: auto;
+  background: #f2f2f2;
+}
+
+.contact-info {
+  flex: 1;
+  padding: 40px;
+  background: #f2f2f2;
+}
+
+.contact-info h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000;
+  
+  text-transform: uppercase;
+  /* color: #777; */
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.contact-info h2 {
+  font-family: "Titillium Web", sans-serif;
+  font-size: 48PX;
+  line-height: 48PX;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #000;
+  font-family: "Manrope", sans-serif;
+}
+
+.contact-info .info-block {
+  margin-bottom: 20px;
+}
+
+.contact-info h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.contact-info p {
+  font-size: 18PX;
+  line-height: 25px;
+  font-family: "Manrope", sans-serif;
+  color: #000;
+  font-weight: 500;
+}
+
+/* Right side form */
+.contact-form {
+  flex: 0 0 35%;   /* form will take 40% of the row */
+  padding: 40px;
+  background: rgb(222, 31, 38);
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  padding: 10px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-form button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+/* About hero style */
+.aboutus-hero {
+  position: relative;
+  height: 80vh;  /* adjust height */
+  background: url('./aboutushero.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* text on left side */
+  padding-left: 80px; /* spacing from left */
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+}
+
+.aboutus-hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); /* semi-transparent overlay */
+  z-index: 1;
+}
+
+.aboutus-content {
+  position: relative;
+  z-index: 2; /* keeps text above overlay */
+}
+
+.aboutus-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+}
+/* info content */
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 40px;
+  gap: 40px;
+}
+
+.about-section .about-image {
+  flex: 1;
+}
+
+.about-section .about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.about-section .about-text {
+  flex: 1;
+  font-family: "Open Sans", sans-serif;
+  color: #333;
+}
+
+.about-section .about-text h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+.about-section .about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Reverse layout (image left, text right) */
+.about-section.reverse {
+  flex-direction: row-reverse;
+}
+/* new */
+/* About Us text animation */
+.aboutus-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 0.8s ease-out;
+}
+
+.aboutus-content h1.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* image gallery */
+
+</style>
+</head>
+<body>
+    <nav class="navbar nav-links">
+  <div class="logo">
+    <a href="index.html">
+      <img src="./Logo.webp" alt="Company Logo">
+    </a>
+  </div>
+  <a href="index.html" class="active">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="products.html">Products</a>
+  <a href="testing.html">Testing and Inspection</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+
+<!-- about Hero -->
+<section class="aboutus-hero">
+  <div class="overlay"></div>
+  <div class="aboutus-content">
+    <h1>About Us</h1>
+  </div>
+</section>
+
+<!-- about content -->
+ <section class="about-section reverse">
+  <div class="about-image">
+    <img src="./aboutuspage.webp" alt="Safe Lifters Building">
+  </div>
+  <div class="about-text">
+    <h2>About Our Company</h2>
+    <p>
+     We are a trusted industrial and material handling solutions provider, specializing in lifting equipment, 
+     hoists, pallet trucks, trolleys, slings, and wire ropes. With a strong focus on safety, durability, and performance, we partner with leading brands like INDEF to deliver world-class products that meet global standards.
+
+    </p>
+    <p>
+      Over the years, we have built strong partnerships with global brands like INDEF and earned the trust of industries across manufacturing, logistics, and construction. Guided by innovation and customer satisfaction, our journey continues towards 
+      creating smarter, safer, and more efficient handling solutions for every workplace.
+    </p>
+  </div>
+</section>
+
+<!-- counter -->
+
+<section class="counter-section">
+  <div class="counter-box">
+    <h2 class="counter" data-target="3">0</h2>
+    <p>Manufacturing Plants</p>
+  </div>
+  <div class="counter-box">
+    <h2 class="counter" data-target="500">0</h2>
+    <p>Loyal Customers</p>
+  </div>
+  <div class="counter-box">
+    <h2 class="counter" data-target="2000">0</h2>
+    <p>Various Products</p>
+  </div>
+  <div class="counter-box">
+    <h2 class="counter" data-target="100">0</h2>
+    <p>Employees</p>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<section class="contact-section">
+  <div class="contact-container">
+    <!-- Left side -->
+    <div class="contact-info">
+      <h4>CONTACT US</h4>
+      <h2>Get in touch with us<br>about anything.</h2>
+
+      <div class="info-block">
+        <h4>Email Address</h4>
+        <p>info@mhta.co.in</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Phone Number</h4>
+        <p>+(+91)9840757732<br>
++(+91)9840026130<br>
+2522 5258/2522 6130</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Head Office</h4>
+        <p>No.199, Thambu Chetty Street, Parrys, Chennai-600001.(Near Kalikambal Temple)</p>
+      </div>
+    </div>
+
+    <!-- Right side -->
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Mobile No" required>
+        <textarea placeholder="Message" rows="4" required></textarea>
+        <button type="submit">SEND</button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll(".counter");
+  let started = false;
+
+  const startCounting = () => {
+    counters.forEach((counter, index) => {
+      const target = +counter.getAttribute("data-target");
+      let count = Math.floor(target / 2); // start from half
+      counter.innerHTML = count; // initialize
+
+      const updateCounter = () => {
+        const increment = Math.ceil(target / 200);
+
+        if (count < target) {
+          count += increment;
+          if (count > target) count = target;
+          counter.innerHTML = count.toLocaleString() + (index > 0 ? "<span class='plus'>+</span>" : "");
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.innerHTML = target.toLocaleString() + (index > 0 ? "<span class='plus'>+</span>" : "");
+        }
+      };
+
+      updateCounter();
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting && !started) {
+        startCounting();
+        started = true;
+      }
+    },
+    { threshold: 0.6 }
+  );
+
+  observer.observe(document.querySelector(".counter-section"));
+});
+
+// Animate About Us text when visible
+const aboutText = document.querySelector(".aboutus-content h1");
+
+const aboutObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    aboutText.classList.add("show");
+    aboutObserver.disconnect(); // Run only once
+  }
+}, { threshold: 0.6 });
+
+aboutObserver.observe(aboutText);
+
+</script>
+</body>
+</html>
